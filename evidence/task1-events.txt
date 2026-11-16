@@ -1,0 +1,29 @@
+💥 exit    8d7ef2010e58 [kworker/u4:2-ext4-rsv-conversion]  0
+💥 exit    8d7ef2010e58 [kworker/0:4-events]  0
+💥 exit    8d7ef2010e58 [kworker/0:2-events]  0
+💥 exit    8d7ef2010e58 [kworker/0:1-events]  0
+🚀 process 8d7ef2010e58 /usr/bin/printf "%s\\n SOC_EXEC_TEST_001"
+💥 exit    8d7ef2010e58 /usr/bin/printf "%s\\n SOC_EXEC_TEST_001" 0
+🚀 process 8d7ef2010e58 /usr/bin/curl "-4 --connect-timeout 10 --max-time 20 -I https://ebpf.io"
+🔌 connect 8d7ef2010e58 /usr/bin/curl tcp 192.168.1.7:33372 -> 104.21.12.174:443
+💥 exit    8d7ef2010e58 /usr/bin/curl "-4 --connect-timeout 10 --max-time 20 -I https://ebpf.io" 0
+💥 exit    8d7ef2010e58 [kworker/u6:4]  0
+💥 exit    8d7ef2010e58 [kworker/u6:0-flush-252:0]  0
+🚀 process 8d7ef2010e58 /usr/bin/sudo "head -c 1 /etc/shadow"
+📚 read    8d7ef2010e58 /usr/bin/sudo /etc/sudoers
+📚 read    8d7ef2010e58 /usr/bin/sudo /etc/sudoers
+📚 read    8d7ef2010e58 /usr/bin/sudo /etc/sudoers.d
+📚 read    8d7ef2010e58 /usr/bin/sudo /etc/sudoers.d
+📚 read    8d7ef2010e58 /usr/bin/sudo /etc/sudoers.d/README
+📚 read    8d7ef2010e58 /usr/bin/sudo /etc/sudoers.d/README
+📚 read    8d7ef2010e58 /usr/bin/sudo /etc/sudoers.d/README
+📚 read    8d7ef2010e58 /usr/bin/sudo /etc/sudoers
+📚 read    8d7ef2010e58 /usr/bin/sudo /etc/shadow
+📝 write   8d7ef2010e58 /usr/sbin/rsyslogd /var/log/auth.log
+📝 write   8d7ef2010e58 /usr/sbin/rsyslogd /var/log/auth.log
+🚀 process 8d7ef2010e58 /usr/bin/head "-c 1 /etc/shadow"
+📚 read    8d7ef2010e58 /usr/bin/head /etc/shadow
+💥 exit    8d7ef2010e58 /usr/bin/head "-c 1 /etc/shadow" 0
+💥 exit    8d7ef2010e58 /usr/bin/sudo "head -c 1 /etc/shadow" 1
+💥 exit    8d7ef2010e58 /usr/bin/sudo "head -c 1 /etc/shadow" 0
+📝 write   8d7ef2010e58 /usr/sbin/rsyslogd /var/log/auth.log
