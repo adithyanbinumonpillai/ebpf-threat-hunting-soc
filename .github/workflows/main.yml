@@ -1,0 +1,33 @@
+name: Task 1 Validation
+
+on:
+  push:
+    branches:
+      - Adithyan
+  workflow_dispatch:
+
+jobs:
+  validate-task1:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install yamllint
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y yamllint
+
+      - name: Validate Tetragon policy files
+        run: |
+          set -e
+          find policies -type f -name "*.yaml" -print
+          find policies -type f -name "*.yaml" -exec yamllint -d relaxed {} \;
+
+      - name: Verify Task 1 evidence
+        run: |
+          set -e
+          test -f evidence/environment.txt
+          test -f evidence/task1-events.txt
+          echo "Task 1 evidence files are present."
