@@ -3,11 +3,12 @@ import json
 import os
 
 from kafka import KafkaConsumer
+from ebpf_pipeline.mitre_mapper import map_to_mitre
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Consume normalized eBPF events from Kafka."
+        description="Consume normalized eBPF events and map them to MITRE ATT&CK."
     )
     parser.add_argument(
         "--bootstrap-servers",
@@ -44,7 +45,8 @@ def main():
 
     try:
         for message in consumer:
-            print(json.dumps(message.value, indent=2))
+            event = map_to_mitre(message.value)
+            print(json.dumps(event, indent=2))
     except KeyboardInterrupt:
         print("\nConsumer stopped.")
     finally:
