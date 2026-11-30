@@ -47,3 +47,68 @@ class TestNormalizer(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_normalizes_nested_process_kprobe_event():
+    raw = {
+        "time": "2026-11-29T10:00:00Z",
+        "node_name": "ubuntu-ebpf",
+        "process_kprobe": {
+            "process": {
+                "pid": 2345,
+                "uid": 1000,
+                "binary": "/usr/bin/python3",
+                "start_time": "2026-11-29T09:59:00Z",
+            },
+            "function_name": "__x64_sys_setuid",
+            "args": [{"int_arg": 0}],
+            "return": {"int_arg": 0},
+        },
+    }
+
+    result = normalize_event(raw)
+
+    assert result["event_type"] == "process_kprobe"
+    assert result["host"] == "ubuntu-ebpf"
+    assert result["process"]["pid"] == 2345
+    assert result["process"]["uid"] == 1000
+    assert result["process"]["binary"] == "/usr/bin/python3"
+    assert result["process"]["start_time"] == "2026-11-29T09:59:00Z"
+    assert result["raw"] == raw
+
+
+def test_timestamp_source_is_event_time():
+    result = normalize_event({
+        "time": "2026-11-29T10:00:00Z",
+        "event_type": "network",
+    })
+
+    assert result["timestamp_source"] == "event.time"
+    assert result["timestamp"] == "2026-11-29T10:00:00+00:00"
+
+
+def test_timestamp_source_falls_back_to_event_timestamp():
+    result = normalize_event({
+        "timestamp": "2026-11-29T10:00:00Z",
+        "event_type": "network",
+    })
+
+    assert result["timestamp_source"] == "event.timestamp"
+
+
+def test_timestamp_source_falls_back_to_process_start_time():
+    result = normalize_event({
+        "process": {
+            "pid": 1234,
+            "start_time": "2026-11-29T10:00:00Z",
+        },
+    })
+
+    assert result["timestamp_source"] == "process.start_time"
+
+
+def test_generated_timestamp_is_marked():
+    result = normalize_event({"event_type": "network"})
+
+    assert result["timestamp"]
+    assert result["timestamp_source"] == "generated"
