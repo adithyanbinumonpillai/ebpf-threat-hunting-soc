@@ -1,0 +1,1 @@
+{"event_type":"process_kprobe","process":{"pid":1234,"uid":1000,"binary":"/usr/bin/python3"},"raw":{"process_kprobe":{"function_name":"sys_memfd_create","args":["payload",1],"return":3}}}

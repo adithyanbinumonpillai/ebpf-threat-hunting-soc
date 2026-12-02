@@ -1,0 +1,20 @@
+title: eBPF Memfd Anonymous File Creation
+id: 8f1c2a70-6d42-4b91-9a21-100000000002
+status: experimental
+description: Detects creation of anonymous memory-backed files using memfd_create.
+author: eBPF Threat Hunting SOC
+date: 2026-12-02
+logsource:
+    product: linux
+    service: tetragon
+detection:
+    selection:
+        event_type: process_kprobe
+        raw.process_kprobe.function_name: sys_memfd_create
+    condition: selection
+falsepositives:
+    - Legitimate applications using anonymous memory-backed files
+level: medium
+tags:
+    - attack.defense_evasion
+    - attack.t1620

@@ -112,3 +112,29 @@ def test_generated_timestamp_is_marked():
 
     assert result["timestamp"]
     assert result["timestamp_source"] == "generated"
+
+
+def test_extracts_ptrace_request_from_integer_args():
+    result = normalize_event({
+        "event_type": "process_kprobe",
+        "process_kprobe": {
+            "function_name": "sys_ptrace",
+            "args": [4, 2000, 0, 0],
+            "return": 0,
+        },
+    })
+
+    assert result["ptrace_request"] == 4
+
+
+def test_extracts_ptrace_request_from_tetragon_int_arg():
+    result = normalize_event({
+        "event_type": "process_kprobe",
+        "process_kprobe": {
+            "function_name": "__x64_sys_ptrace",
+            "args": [{"int_arg": 5}, {"int_arg": 2000}],
+            "return": {"int_arg": 0},
+        },
+    })
+
+    assert result["ptrace_request"] == 5
