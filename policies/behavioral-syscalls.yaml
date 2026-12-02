@@ -1,0 +1,86 @@
+apiVersion: cilium.io/v1alpha1
+kind: TracingPolicy
+metadata:
+  name: behavioral-syscall-monitoring
+spec:
+  kprobes:
+
+  # Fileless execution: memfd_create
+  - call: "sys_memfd_create"
+    syscall: true
+    return: true
+    args:
+    - index: 0
+      type: "string"
+    - index: 1
+      type: "int"
+    returnArg:
+      index: 0
+      type: "int"
+
+  # Memory manipulation: ptrace
+  - call: "sys_ptrace"
+    syscall: true
+    return: true
+    args:
+    - index: 0
+      type: "int"
+    - index: 1
+      type: "int"
+    - index: 2
+      type: "ulong"
+    - index: 3
+      type: "ulong"
+    returnArg:
+      index: 0
+      type: "int"
+
+  # Memory manipulation: process_vm_writev
+  - call: "sys_process_vm_writev"
+    syscall: true
+    return: true
+    args:
+    - index: 0
+      type: "int"
+    returnArg:
+      index: 0
+      type: "int"
+
+  # Privilege changes: setuid
+  - call: "sys_setuid"
+    syscall: true
+    return: true
+    args:
+    - index: 0
+      type: "int"
+    returnArg:
+      index: 0
+      type: "int"
+
+  # Privilege changes: setreuid
+  - call: "sys_setreuid"
+    syscall: true
+    return: true
+    args:
+    - index: 0
+      type: "int"
+    - index: 1
+      type: "int"
+    returnArg:
+      index: 0
+      type: "int"
+
+  # Privilege changes: setresuid
+  - call: "sys_setresuid"
+    syscall: true
+    return: true
+    args:
+    - index: 0
+      type: "int"
+    - index: 1
+      type: "int"
+    - index: 2
+      type: "int"
+    returnArg:
+      index: 0
+      type: "int"
