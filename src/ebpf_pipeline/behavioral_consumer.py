@@ -7,6 +7,7 @@ import os
 from kafka import KafkaConsumer
 
 from ebpf_pipeline.behavioral_engine import BehavioralDetectionEngine
+from ebpf_pipeline.webhook_dispatcher import dispatch_alert
 
 
 def main():
@@ -44,6 +45,8 @@ def main():
     )
 
     engine = BehavioralDetectionEngine()
+    webhook_url = os.getenv("N8N_WEBHOOK_URL", "").strip()
+    webhook_token = os.getenv("N8N_WEBHOOK_TOKEN", "").strip()
     events_processed = 0
     alerts_generated = 0
 
@@ -65,6 +68,27 @@ def main():
                         json.dumps(alert, indent=2, ensure_ascii=False),
                         flush=True,
                     )
+
+                    if webhook_url:
+                        delivered = dispatch_alert(
+                           alert,
+                           webhook_url,
+                           webhook_token=webhook_token,
+                        )
+
+                        if delivered:
+                            print(
+                                f"n8n webhook delivered: "
+                                f"{alert.get('alert_id', 'unknown')}",
+                                flush=True,
+                            )
+                        else:
+                            print(
+                                f"WARNING: n8n webhook delivery failed for "
+                                f"{alert.get('alert_id', 'unknown')}. "
+                                "Detection will continue.",
+                                flush=True,
+                            )
 
                 events_processed += 1
                 alerts_generated += len(alerts)
