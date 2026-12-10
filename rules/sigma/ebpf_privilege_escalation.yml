@@ -1,0 +1,25 @@
+title: eBPF Suspicious UID Change Syscall
+id: 8f1c2a70-6d42-4b91-9a21-100000000003
+status: experimental
+description: Detects successful setuid, setreuid, or setresuid syscalls from the eBPF event stream.
+author: eBPF Threat Hunting SOC
+date: 2026-12-02
+logsource:
+    product: linux
+    service: tetragon
+detection:
+    selection_event:
+        event_type: process_kprobe
+    selection_syscall:
+        raw.process_kprobe.function_name:
+            - sys_setuid
+            - sys_setreuid
+            - sys_setresuid
+    selection_success:
+        raw.process_kprobe.return: 0
+    condition: selection_event and selection_syscall and selection_success
+falsepositives:
+    - Legitimate system administration and privilege management
+level: high
+tags:
+    - attack.privilege_escalation

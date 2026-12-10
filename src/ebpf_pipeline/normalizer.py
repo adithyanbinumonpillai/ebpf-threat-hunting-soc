@@ -76,6 +76,44 @@ def _event_type(event: dict) -> str:
     return "unknown"
 
 
+
+def _get_ptrace_probe(event: dict[str, Any]):
+    probe = event.get("process_kprobe")
+    if not isinstance(probe, dict):
+        raw = event.get("raw", {})
+        probe = raw.get("process_kprobe", {}) if isinstance(raw, dict) else {}
+    return probe if isinstance(probe, dict) else {}
+
+
+def _extract_ptrace_request(event: dict[str, Any]):
+    probe = _get_ptrace_probe(event)
+    if probe.get("function_name") not in ("sys_ptrace", "__x64_sys_ptrace"):
+        return None
+    args = probe.get("args", [])
+    if not isinstance(args, list) or not args:
+        return None
+    value = args[0]
+    if isinstance(value, dict):
+        value = value.get("int_arg", value.get("value"))
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _extract_ptrace_return(event: dict[str, Any]):
+    probe = _get_ptrace_probe(event)
+    if probe.get("function_name") not in ("sys_ptrace", "__x64_sys_ptrace"):
+        return None
+    value = probe.get("return")
+    if isinstance(value, dict):
+        value = value.get("int_arg", value.get("value"))
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def normalize_event(event: dict[str, Any]) -> dict[str, Any]:
     """Convert a raw eBPF/Tetragon event into a consistent envelope."""
     if not isinstance(event, dict):
@@ -117,5 +155,7 @@ def normalize_event(event: dict[str, Any]) -> dict[str, Any]:
         },
         "network": event.get("network") or event.get("sock") or {},
         "file": event.get("file") or {},
+        "ptrace_request": _extract_ptrace_request(event),
+        "ptrace_return": _extract_ptrace_return(event),
         "raw": event,
     }
