@@ -4,4 +4,3 @@
 - Member 1: Fidal@1
 - Member 2: Adithyan@2
 - Member 3: Shihad@3
-- Member 4: Ananthu@4
