@@ -1,0 +1,4 @@
+timestamp,host,event_type,pid,uid,process,destination,port,file_path,classification,description,event_id,evidence_file,evidence_line
+2026-11-19T10:00:00+00:00,ubuntu-ebpf,process_exec,1234,1000,/usr/bin/curl,,,,process_execution,Process executed: /usr/bin/curl,4d4e05b183f13a48c70e521533ad3bbd61855f193780f76a1cdb1ea0d9df055f,evidence/task2-events.jsonl,1
+2026-11-19T10:00:05+00:00,ubuntu-ebpf,network,1234,,/usr/bin/curl,93.184.216.34,443,,network_activity,TCP connection to 93.184.216.34:443,fbd78d5a27e52733608a3913ddb45bb45b26d7acb81d5a646ece630ec607ef9b,evidence/task2-events.jsonl,2
+2026-11-19T10:00:10+00:00,ubuntu-ebpf,file,1234,,/usr/bin/curl,,,/tmp/downloaded-file,file_activity,write /tmp/downloaded-file,8e0eae501b80f08b78e87201e60c0e5f6d2faf9845d3b27cc382747ed4eb71a2,evidence/task2-events.jsonl,3
