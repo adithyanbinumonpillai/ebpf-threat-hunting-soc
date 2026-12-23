@@ -1,0 +1,164 @@
+{
+  "data_mode": "SIMULATED_TEST_EVENTS",
+  "generated_for": "Grafana internship dashboard validation",
+  "events": [
+    {
+      "schema_version": "1.0",
+      "alert_id": "ae3bbb60ba69cfa8",
+      "alert_type": "behavioral_anomaly",
+      "detection_id": "EBPF-FILELESS-001",
+      "detection_name": "Suspicious Memory-Backed Execution",
+      "severity": "high",
+      "confidence": 0.95,
+      "risk_score": 90,
+      "timestamp": "2026-12-23T10:00:02Z",
+      "host": "ubuntu-ebpf",
+      "process": {
+        "pid": 4101,
+        "uid": 1000,
+        "binary": "/memfd:payload (deleted)"
+      },
+      "description": "A process executed the exact file descriptor returned by a successful memfd_create operation within the correlation window.",
+      "evidence": {
+        "execution_binary": "/memfd:payload (deleted)",
+        "execution_fd": null,
+        "memory_backed_execution": true,
+        "memfd_creation_observed": true,
+        "memfd_created_fd": 3,
+        "memfd_creation_event_id": "grafana-memfd-create",
+        "execution_event_id": "grafana-memfd-exec",
+        "correlation_key": {
+          "host": "ubuntu-ebpf",
+          "pid": 4101,
+          "process_start_time": null,
+          "process_lifetime_identity_complete": false
+        },
+        "correlation_window_seconds": 60
+      },
+      "mitre": null,
+      "event_count": 1
+    },
+    {
+      "schema_version": "1.0",
+      "alert_id": "48a6831536eda125",
+      "alert_type": "behavioral_anomaly",
+      "detection_id": "EBPF-MEMORY-001",
+      "detection_name": "Suspicious Cross-Process Memory Manipulation",
+      "severity": "critical",
+      "confidence": 0.98,
+      "risk_score": 98,
+      "timestamp": "2026-12-23T10:01:02Z",
+      "host": "ubuntu-ebpf",
+      "process": {
+        "pid": 4201,
+        "uid": 1000,
+        "binary": "/usr/bin/python3"
+      },
+      "description": "A process successfully attached to a target process and subsequently performed a cross-process memory write within the correlation window.",
+      "evidence": {
+        "syscall": "process_vm_writev",
+        "target_pid": 5200,
+        "return_value": 128,
+        "bytes_written": 128,
+        "ptrace_attachment_observed": true,
+        "ptrace_event_id": "grafana-ptrace-attach",
+        "source_pid": 4201,
+        "host": "ubuntu-ebpf",
+        "source_process_start_time": null,
+        "process_lifetime_identity_complete": false,
+        "operation": "process_vm_writev",
+        "correlation_window_seconds": 60
+      },
+      "mitre": null,
+      "event_count": 1
+    },
+    {
+      "schema_version": "1.0",
+      "event_id": "grafana-mitre-1",
+      "timestamp": "2026-12-23T10:01:10Z",
+      "source": "tetragon",
+      "event_type": "process_exec",
+      "host": "ubuntu-ebpf",
+      "process": {
+        "pid": 4301,
+        "uid": 1000,
+        "binary": "/usr/bin/bash",
+        "arguments": "/usr/bin/bash"
+      },
+      "network": {},
+      "file": {},
+      "raw": {},
+      "mitre_schema_version": "1.0",
+      "syscall": {
+        "name": null,
+        "arguments": [],
+        "return_value": null
+      },
+      "mapping_status": "candidate",
+      "mitre": {
+        "framework": "MITRE ATT&CK Enterprise",
+        "tactic": {
+          "id": "TA0002",
+          "name": "Execution"
+        },
+        "technique": {
+          "id": "T1059.004",
+          "name": "Unix Shell"
+        },
+        "confidence": "low",
+        "assessment": "requires_context",
+        "evidence": [
+          {
+            "field": "process.binary",
+            "value": "/usr/bin/bash"
+          }
+        ]
+      },
+      "event_count": 1
+    },
+    {
+      "schema_version": "1.0",
+      "event_id": "grafana-mitre-2",
+      "timestamp": "2026-12-23T10:02:10Z",
+      "source": "tetragon",
+      "event_type": "process_exec",
+      "host": "ubuntu-ebpf",
+      "process": {
+        "pid": 4302,
+        "uid": 1000,
+        "binary": "/usr/bin/python3",
+        "arguments": "/usr/bin/python3"
+      },
+      "network": {},
+      "file": {},
+      "raw": {},
+      "mitre_schema_version": "1.0",
+      "syscall": {
+        "name": null,
+        "arguments": [],
+        "return_value": null
+      },
+      "mapping_status": "candidate",
+      "mitre": {
+        "framework": "MITRE ATT&CK Enterprise",
+        "tactic": {
+          "id": "TA0002",
+          "name": "Execution"
+        },
+        "technique": {
+          "id": "T1059.006",
+          "name": "Python"
+        },
+        "confidence": "low",
+        "assessment": "requires_context",
+        "evidence": [
+          {
+            "field": "process.binary",
+            "value": "/usr/bin/python3"
+          }
+        ]
+      },
+      "event_count": 1
+    }
+  ]
+}
