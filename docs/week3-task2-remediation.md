@@ -72,7 +72,20 @@ Unit tests cover:
 - Avoiding signals in dry-run mode.
 - Retaining failed pidfds for resume retries.
 
-The process-freezer tests use mocks. A live process-freezing demonstration has not yet been performed.
+The process-freezer unit tests use mocks. An additional live validation was performed on an isolated test process on 24 December 2026.
+
+Live validation results:
+- Created an isolated `sleep` test process.
+- Enabled live mode with `dry_run=False`.
+- Authorized the operation using the process PID and expected start time.
+- Freeze operation returned `status: frozen`.
+- Linux process state changed to `T` (stopped).
+- Resume operation returned `status: resumed`.
+- Linux process state changed to `R` (running).
+- No frozen PID remained after resumption.
+- The test process was cleaned up successfully.
+
+This validates actual process freezing and resumption. End-to-end autonomous remediation from Kafka detection through n8n to process freezing has not yet been validated.
 
 ## 3. Test Results
 
