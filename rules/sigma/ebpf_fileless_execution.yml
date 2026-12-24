@@ -1,0 +1,20 @@
+title: eBPF Fileless Executable Execution
+id: 8f1c2a70-6d42-4b91-9a21-100000000001
+status: experimental
+description: Detects execution of a process from a memfd-backed executable path.
+author: eBPF Threat Hunting SOC
+date: 2026-12-02
+logsource:
+    product: linux
+    service: tetragon
+detection:
+    selection:
+        event_type: process_exec
+        process.binary|contains: '/memfd:'
+    condition: selection
+falsepositives:
+    - Legitimate applications using memfd-backed executables
+level: high
+tags:
+    - attack.defense_evasion
+    - attack.t1620

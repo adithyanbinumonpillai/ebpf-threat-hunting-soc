@@ -1,0 +1,32 @@
+title: eBPF Suspicious Cross Process Memory Write
+id: 8f1c2a70-6d42-4b91-9a21-100000000004
+status: experimental
+description: Detects successful cross-process memory writes through process_vm_writev or ptrace memory write requests.
+author: eBPF Threat Hunting SOC
+date: 2026-12-02
+logsource:
+    product: linux
+    service: tetragon
+detection:
+    selection_vm_write:
+        event_type: process_kprobe
+        raw.process_kprobe.function_name: sys_process_vm_writev
+        raw.process_kprobe.return|gt: 0
+    selection_ptrace_text:
+        event_type: process_kprobe
+        raw.process_kprobe.function_name: sys_ptrace
+        ptrace_request: 4
+        ptrace_return: 0
+    selection_ptrace_data:
+        event_type: process_kprobe
+        raw.process_kprobe.function_name: sys_ptrace
+        ptrace_request: 5
+        ptrace_return: 0
+    condition: selection_vm_write or selection_ptrace_text or selection_ptrace_data
+falsepositives:
+    - Legitimate debuggers and process inspection tools
+    - Authorized memory manipulation by system utilities
+level: high
+tags:
+    - attack.defense_evasion
+    - attack.t1055

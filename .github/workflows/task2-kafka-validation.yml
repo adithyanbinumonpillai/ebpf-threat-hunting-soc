@@ -1,0 +1,58 @@
+name: Task 2 Kafka Pipeline Validation
+
+on:
+  push:
+    branches:
+      - Shihad
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  validate-kafka-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+
+      - name: Run normalizer tests
+        run: PYTHONPATH=src pytest -v
+
+      - name: Validate sample JSONL
+        run: |
+          python - <<'PYTEST'
+          import json
+          from pathlib import Path
+
+          path = Path("samples/sample-events.jsonl")
+          events = [
+              json.loads(line)
+              for line in path.read_text().splitlines()
+              if line.strip()
+          ]
+
+          assert len(events) >= 1
+          assert all(isinstance(event, dict) for event in events)
+          print(f"Validated {len(events)} sample events.")
+          PYTEST
+
+      - name: Verify required Task 2 files
+        run: |
+          test -f src/ebpf_pipeline/normalizer.py
+          test -f src/ebpf_pipeline/producer.py
+          test -f src/ebpf_pipeline/consumer.py
+          test -f docs/week1-task2.md
+          test -f evidence/task2-events.jsonl
+          echo "All required Task 2 files are present."

@@ -1,0 +1,4 @@
+{"event_type": "process_exec", "process": {"binary": "/memfd:payload (deleted)", "pid": 1234, "uid": 1000}, "timestamp": "2026-12-02T15:30:00Z"}
+{"event_type": "process_kprobe", "process": {"pid": 1234, "uid": 1000, "binary": "/usr/bin/python3"}, "raw": {"process_kprobe": {"function_name": "sys_memfd_create", "args": ["payload", 1], "return": 3}}, "timestamp": "2026-12-02T15:30:00Z"}
+{"event_type": "process_kprobe", "process": {"pid": 1500, "uid": 1000, "binary": "/tmp/suspicious"}, "raw": {"process_kprobe": {"function_name": "sys_setuid", "args": [0], "return": 0}}, "timestamp": "2026-12-02T15:30:00Z"}
+{"event_type": "process_kprobe", "process": {"pid": 1000, "uid": 1000, "binary": "/usr/bin/python3"}, "raw": {"process_kprobe": {"function_name": "sys_process_vm_writev", "args": [2000, 1, 0, 1, 0, 0], "return": 128}}, "timestamp": "2026-12-02T15:30:00Z"}

@@ -1,0 +1,1 @@
+{"event_type":"process_kprobe","process":{"pid":1500,"uid":1000,"binary":"/tmp/suspicious"},"raw":{"process_kprobe":{"function_name":"sys_setuid","args":[0],"return":0}}}

@@ -1,0 +1,38 @@
+name: Task 3 MITRE Mapping Validation
+
+on:
+  push:
+    branches:
+      - Fidal
+  workflow_dispatch:
+
+jobs:
+  validate-mitre:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pytest
+
+      - name: Run all unit tests
+        run: PYTHONPATH=src python -m pytest -v
+
+      - name: Compile Python modules
+        run: PYTHONPATH=src python -m py_compile src/ebpf_pipeline/*.py
+
+      - name: Verify Task 3 files
+        run: |
+          test -f src/ebpf_pipeline/mitre_mapper.py
+          test -f tests/test_mitre_mapper.py
+          test -f docs/week1-task3.md
+          echo "Task 3 validation successful."

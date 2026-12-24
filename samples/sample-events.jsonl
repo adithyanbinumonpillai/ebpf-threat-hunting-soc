@@ -1,0 +1,3 @@
+{"time":"2026-11-19T10:00:00Z","node_name":"ubuntu-ebpf","process_exec":{},"process":{"pid":1234,"uid":1000,"binary":"/usr/bin/curl","arguments":"curl https://example.com","cwd":"/home/user"}}
+{"time":"2026-11-19T10:00:05Z","node_name":"ubuntu-ebpf","event_type":"network","process":{"pid":1234,"binary":"/usr/bin/curl"},"network":{"protocol":"TCP","destination":"93.184.216.34","port":443}}
+{"time":"2026-11-19T10:00:10Z","node_name":"ubuntu-ebpf","event_type":"file","process":{"pid":1234,"binary":"/usr/bin/curl"},"file":{"path":"/tmp/downloaded-file","operation":"write"}}

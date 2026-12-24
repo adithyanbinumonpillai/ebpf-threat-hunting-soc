@@ -1,0 +1,50 @@
+[
+  {
+    "timestamp": "2026-11-19T10:00:00+00:00",
+    "host": "ubuntu-ebpf",
+    "event_type": "process_exec",
+    "pid": 1234,
+    "uid": 1000,
+    "process": "/usr/bin/curl",
+    "destination": null,
+    "port": null,
+    "file_path": null,
+    "classification": "process_execution",
+    "description": "Process executed: /usr/bin/curl",
+    "event_id": "4d4e05b183f13a48c70e521533ad3bbd61855f193780f76a1cdb1ea0d9df055f",
+    "evidence_file": "evidence/task2-events.jsonl",
+    "evidence_line": 1
+  },
+  {
+    "timestamp": "2026-11-19T10:00:05+00:00",
+    "host": "ubuntu-ebpf",
+    "event_type": "network",
+    "pid": 1234,
+    "uid": null,
+    "process": "/usr/bin/curl",
+    "destination": "93.184.216.34",
+    "port": 443,
+    "file_path": null,
+    "classification": "network_activity",
+    "description": "TCP connection to 93.184.216.34:443",
+    "event_id": "fbd78d5a27e52733608a3913ddb45bb45b26d7acb81d5a646ece630ec607ef9b",
+    "evidence_file": "evidence/task2-events.jsonl",
+    "evidence_line": 2
+  },
+  {
+    "timestamp": "2026-11-19T10:00:10+00:00",
+    "host": "ubuntu-ebpf",
+    "event_type": "file",
+    "pid": 1234,
+    "uid": null,
+    "process": "/usr/bin/curl",
+    "destination": null,
+    "port": null,
+    "file_path": "/tmp/downloaded-file",
+    "classification": "file_activity",
+    "description": "write /tmp/downloaded-file",
+    "event_id": "8e0eae501b80f08b78e87201e60c0e5f6d2faf9845d3b27cc382747ed4eb71a2",
+    "evidence_file": "evidence/task2-events.jsonl",
+    "evidence_line": 3
+  }
+]
