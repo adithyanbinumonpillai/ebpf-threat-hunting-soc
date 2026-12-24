@@ -1,0 +1,142 @@
+{
+  "task": "Week 4 Task 2 - SOAR remediation response evaluation",
+  "generated_at": "2026-12-24T07:22:36.521840+00:00",
+  "test_type": "controlled synthetic telemetry simulation",
+  "environment": "local isolated development VM",
+  "results": [
+    {
+      "scenario": "Fileless execution",
+      "simulation": "synthetic controlled telemetry",
+      "detected": true,
+      "alert_count": 1,
+      "detection_processing_ms": 0.5728,
+      "alerts": [
+        {
+          "schema_version": "1.0",
+          "alert_id": "f798fa5ac25e2abc",
+          "alert_type": "behavioral_anomaly",
+          "detection_id": "EBPF-FILELESS-001",
+          "detection_name": "Suspicious Memory-Backed Execution",
+          "severity": "high",
+          "confidence": 0.95,
+          "risk_score": 90,
+          "timestamp": 1798096957.521061,
+          "host": "isolated-lab",
+          "process": {
+            "pid": 4242,
+            "uid": 1000,
+            "binary": "/memfd:payload"
+          },
+          "description": "A process executed the exact file descriptor returned by a successful memfd_create operation within the correlation window.",
+          "evidence": {
+            "execution_binary": "/memfd:payload",
+            "execution_fd": null,
+            "memory_backed_execution": true,
+            "memfd_creation_observed": true,
+            "memfd_created_fd": 3,
+            "memfd_creation_event_id": "sim-memfd_create-1798096956.521061",
+            "execution_event_id": "sim-fileless-exec",
+            "correlation_key": {
+              "host": "isolated-lab",
+              "pid": 4242,
+              "process_start_time": "12345",
+              "process_lifetime_identity_complete": true
+            },
+            "correlation_window_seconds": 60
+          },
+          "mitre": null
+        }
+      ]
+    },
+    {
+      "scenario": "Process memory injection",
+      "simulation": "synthetic controlled telemetry",
+      "detected": true,
+      "alert_count": 1,
+      "detection_processing_ms": 0.089,
+      "alerts": [
+        {
+          "schema_version": "1.0",
+          "alert_id": "d697c8ea581917b1",
+          "alert_type": "behavioral_anomaly",
+          "detection_id": "EBPF-MEMORY-001",
+          "detection_name": "Suspicious Cross-Process Memory Manipulation",
+          "severity": "high",
+          "confidence": 0.85,
+          "risk_score": 85,
+          "timestamp": 1798096966.521061,
+          "host": "isolated-lab",
+          "process": {
+            "pid": 4242,
+            "uid": 1000,
+            "binary": "/usr/bin/python3"
+          },
+          "description": "A process successfully performed a cross-process memory-writing operation. Validate the source process and target process context.",
+          "evidence": {
+            "syscall": "process_vm_writev",
+            "target_pid": 4243,
+            "return_value": 64,
+            "bytes_written": 64,
+            "ptrace_attachment_observed": false,
+            "ptrace_event_id": null,
+            "source_pid": 4242,
+            "host": "isolated-lab",
+            "source_process_start_time": "12345",
+            "process_lifetime_identity_complete": true,
+            "operation": "process_vm_writev",
+            "correlation_window_seconds": 60
+          },
+          "mitre": null
+        }
+      ]
+    },
+    {
+      "scenario": "Privilege escalation attempt",
+      "simulation": "synthetic controlled telemetry",
+      "detected": true,
+      "alert_count": 1,
+      "detection_processing_ms": 0.0716,
+      "alerts": [
+        {
+          "schema_version": "1.0",
+          "alert_id": "38aa30b92f65cb58",
+          "alert_type": "behavioral_anomaly",
+          "detection_id": "EBPF-PRIV-001",
+          "detection_name": "Suspicious Root UID Transition Request",
+          "severity": "medium",
+          "confidence": 0.75,
+          "risk_score": 65,
+          "timestamp": 1798096976.521061,
+          "host": "isolated-lab",
+          "process": {
+            "pid": 4242,
+            "uid": 1000,
+            "binary": "/usr/bin/python3"
+          },
+          "description": "A process identified with a non-root UID successfully requested an effective UID of root. The resulting credentials have not been independently confirmed. Validate post-operation credentials, user namespace context, executable identity, and process ancestry.",
+          "evidence": {
+            "syscall": "setresuid",
+            "caller_uid": 1000,
+            "requested_effective_uid": 0,
+            "syscall_return": 0,
+            "successful_uid_transition_requested": true,
+            "credential_transition_confirmed": false,
+            "post_operation_euid": null,
+            "post_operation_credentials_available": false,
+            "process_pid": 4242,
+            "process_binary": "/usr/bin/python3",
+            "event_id": "sim-setresuid-1798096976.521061"
+          },
+          "mitre": null
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "scenarios": 3,
+    "detected": 3,
+    "total_alerts": 3,
+    "average_detection_processing_ms": 0.2445
+  },
+  "limitation": "Processing time measures local detector execution only. It does not measure live adversary execution, Kafka transport, n8n delivery, or completed remediation."
+}
